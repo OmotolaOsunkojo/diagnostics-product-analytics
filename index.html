@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Amplitude (Browser Unified SDK via CDN). The project API key is public by design:
+       it can only send events, not read data. -->
+  <script src="https://cdn.amplitude.com/script/e3579e1e519a534f1c017339028858a0.js"></script>
+  <script>
+    (function () {
+      var AMPLITUDE_API_KEY = 'e3579e1e519a534f1c017339028858a0';
+      if (!window.amplitude || !AMPLITUDE_API_KEY) {
+        console.error('[amplitude] SDK or API key missing — no events will be sent');
+        return;
+      }
+      window.amplitude.add(window.sessionReplay.plugin({ sampleRate: 1, serverZone: 'US' }));
+      window.amplitude.init(AMPLITUDE_API_KEY, {
+        serverZone: 'US', // Pass 'EU' only for EU-residency projects.
+        autocapture: true,
+      });
+    })();
+  </script>
+  <title>Lagoon Diagnostics: Book a Test</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="practice-banner">
+    Practice site for a product analytics portfolio. Lagoon Diagnostics is a fictional company; no real bookings are made.
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Lagoon Diagnostics</h1>
+      <p>Lab tests, scans and health checks in Lagos, Ibadan and Enugu. Book online, at a clinic or with home sample collection.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section aria-labelledby="tests-heading">
+      <div class="toolbar">
+        <h2 id="tests-heading">Choose your tests</h2>
+        <label>Category
+          <select id="category-filter">
+            <option value="All">All</option>
+            <option>Pathology</option>
+            <option>Radiology</option>
+            <option>Cardiology</option>
+            <option>Package</option>
+          </select>
+        </label>
+      </div>
+      <div id="test-list" class="test-list"></div>
+    </section>
+
+    <aside class="cart" aria-labelledby="cart-heading">
+      <h2 id="cart-heading">Your booking</h2>
+      <ul id="cart-items" class="cart-items"></ul>
+      <p id="cart-empty" class="muted">No tests added yet.</p>
+      <p class="cart-total">Total: <strong id="cart-total">₦0</strong></p>
+
+      <form id="booking-form" hidden>
+        <label>Service
+          <select id="service-type" required>
+            <option value="in_clinic">Visit a clinic</option>
+            <option value="home_collection">Home sample collection</option>
+          </select>
+        </label>
+        <label>Date
+          <input type="date" id="appointment-date" required>
+        </label>
+        <label>Time
+          <select id="appointment-time" required>
+            <option>07:00</option><option>08:00</option><option>09:00</option>
+            <option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option>
+          </select>
+        </label>
+        <label>Payment
+          <select id="payment-method" required>
+            <option value="card">Card (pay now)</option>
+            <option value="bank_transfer">Bank transfer (pay now)</option>
+            <option value="pay_at_clinic">Pay at clinic / on collection</option>
+          </select>
+        </label>
+        <p id="prep-note" class="prep-note" hidden></p>
+        <button type="submit" class="primary">Confirm booking</button>
+      </form>
+
+      <div id="confirmation" class="confirmation" hidden>
+        <h3>Booking confirmed</h3>
+        <p id="confirmation-text"></p>
+        <button type="button" id="new-booking">Book another test</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
