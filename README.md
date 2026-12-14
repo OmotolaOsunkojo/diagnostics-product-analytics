@@ -13,4 +13,13 @@ python src/generate_data.py                       # creates data/lagoon_diagnost
 python src/run_sql.py sql/01_booking_funnel.sql   # run any query in sql/
 ```
 
+## Practice booking website
+
+`site/` is a small static booking site for the same fictional company, instrumented with
+Amplitude (Browser Unified SDK via script tag). Run it locally with:
+
+```bash
+python -m http.server 8000 --directory site      # then open http://localhost:8000
+```
+
 See [docs/data_dictionary.md](docs/data_dictionary.md) for the tables.
